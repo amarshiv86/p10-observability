@@ -6,6 +6,7 @@ on:
     paths:
       - "hf_space/**"
       - "src/**"
+      - "data/**"
 
 jobs:
   deploy:
@@ -34,6 +35,8 @@ jobs:
           )
 
           tmp = tempfile.mkdtemp()
+
+          # hf_space/ contents → Space root (app.py, README.md, requirements.txt)
           for item in os.listdir("hf_space"):
               src = os.path.join("hf_space", item)
               dst = os.path.join(tmp, item)
@@ -41,7 +44,12 @@ jobs:
                   shutil.copytree(src, dst)
               else:
                   shutil.copy2(src, dst)
+
+          # src/ → alongside app.py
           shutil.copytree("src", os.path.join(tmp, "src"))
+
+          # data/ → includes eval_history.db for real P09 scores
+          shutil.copytree("data", os.path.join(tmp, "data"))
 
           assert os.path.exists(os.path.join(tmp, "app.py")), "app.py missing!"
           print("Upload root:", os.listdir(tmp))

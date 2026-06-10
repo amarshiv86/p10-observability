@@ -11,3 +11,5 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+# DB is committed here as a snapshot from P09 eval runs
+# Update it by running: cp ../p09-llm-eval/data/processed/eval_history.db data/processed/
