@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-05-30T12:00:00+00:00",
+  "summary": {
+    "critical_alerts": 1,
+    "warning_alerts": 2,
+    "slo_ok_count": 3,
+    "slo_breach_count": 1,
+    "eval_latest_score": 6.84,
+    "eval_pass_rate": 80.0,
+    "cost_7d_total": 0.0124,
+    "latency_slo_breaches": 0
+  },
+  "alerts": [
+    {
+      "id": "slo-auth-service-critical",
+      "severity": "critical",
+      "category": "slo",
+      "service": "auth-service",
+      "message": "Burn rate 4.5x — exhausts budget in <2h",
+      "value": 4.5,
+      "threshold": 14.4,
+      "recommendation": "Page on-call immediately. Check recent deploys for auth-service."
+    }
+  ],
+  "prompt_versions": [
+    {"version": "v1.2", "project": "p06-code-review", "avg_score": 7.1, "requests": 520},
+    {"version": "v1.1", "project": "p08-sre-agent", "avg_score": 6.2, "requests": 210},
+    {"version": "v1.0", "project": "p09-eval", "avg_score": 6.8, "requests": 450}
+  ]
+}
